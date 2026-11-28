@@ -17,7 +17,7 @@ On 문서 원격 MCP 서버(`https://onmunseo.kr/mcp`)를 Claude 에 붙이는 �
 Claude 앱(claude.ai·데스크톱)에서는 플러그인의 「커넥터」 칸에서 On 문서를 연결합니다. Claude Code 에서는 아래 한 줄로 더합니다.
 
 ```
-/plugin install on-document --marketplace on-munseo/on-munseo.github.io
+/plugin install on-munseo --marketplace on-munseo/on-munseo.github.io
 ```
 
 로그인 없이 하루 몫 안에서 씁니다. 기본 PDF 읽기에는 가벼운 그림 글자 인식이 들어 있습니다. 스캔 문서 전체의 글자 인식·정밀 읽기·PDF 만들기·쪽 그림 같은 무거운 일은 운영자가 메일 신청을 확인해 드리는 열쇠가 있어야 합니다. 도구 목록·한도·연결 방법은 [MCP 안내](https://github.com/on-munseo/on-munseo.github.io/blob/main/MCP.md)에 있습니다.

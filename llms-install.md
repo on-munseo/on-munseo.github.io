@@ -122,7 +122,7 @@
    - **길 3 — 파일을 고칠 수 없으면:** 사용자에게 Claude Code 대화창에 두 줄을 차례로 넣으라고 안내합니다.
      ```
      /plugin marketplace add on-munseo/on-munseo.github.io
-     /plugin install on-document@on-munseo
+     /plugin install on-munseo@on-munseo
      ```
 3. 열쇠가 있는 사용자만: Claude Code 안에서 `/mcp` 를 열고 `on-document` 를 골라 「Authenticate」를 누르면 브라우저에 On 문서 로그인 창이 뜹니다. 열쇠가 없으면 이 단계는 건너뜁니다.
 4. **설치가 끝나면 사용자에게 반드시 알립니다:** 「등록했어요. 이 도구를 다시 켜거나 새 대화를 열어야 On 문서 도구가 보입니다(Claude Code 터미널은 `/exit` 뒤 `claude`, VS Code 는 새 대화 또는 창 다시 불러오기). 그다음부터는 모든 대화에서 계속 씁니다.」

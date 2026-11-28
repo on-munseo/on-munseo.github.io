@@ -107,7 +107,7 @@ claude mcp add --transport http on-text https://onmunseo.kr/mcp/text \
 
 ```bash
 claude plugin marketplace add on-munseo/on-munseo.github.io
-claude plugin install on-document@on-munseo
+claude plugin install on-munseo@on-munseo
 ```
 
 확인: `claude mcp list`. 빼기: `claude mcp remove on-document`.

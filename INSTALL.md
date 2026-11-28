@@ -31,7 +31,7 @@ AI 는 이 저장소의 [llms-install.md](llms-install.md)를 읽고 순서대�
 | 도구 | 하는 법 |
 |---|---|
 | Claude Code | 터미널에서 `claude mcp add --transport http -s user on-document https://onmunseo.kr/mcp` 한 줄. `claude` 명령이 없는 곳(VS Code 확장 등)은 `~/.claude.json` 의 `mcpServers` 에 `"on-document": { "type": "http", "url": "https://onmunseo.kr/mcp" }` 를 더함. 그다음 Claude Code 를 다시 켬(`/exit` 뒤 `claude`, VS Code 는 새 대화). 열쇠가 있으면 `/mcp` → `on-document` → 로그인 |
-| Claude Code 플러그인 | `/plugin marketplace add on-munseo/on-munseo.github.io` → `/plugin install on-document@on-munseo` → `/mcp` 에서 로그인 |
+| Claude Code 플러그인 | `/plugin marketplace add on-munseo/on-munseo.github.io` → `/plugin install on-munseo@on-munseo` → `/mcp` 에서 로그인 |
 | Claude 데스크톱·claude.ai | 설정 → 커넥터 → 맞춤 커넥터 추가 → 이름 `On 문서`, 주소 붙여 넣기 → 「연결」 |
 | 챗GPT | 설정 → 앱·커넥터 → 고급 설정에서 개발자 모드 켜기 → 만들기 → 주소, 인증 「OAuth」 |
 | Cursor 등 | `mcp.json` 의 `mcpServers` 에 `"on-document": { "url": "https://onmunseo.kr/mcp" }` |
