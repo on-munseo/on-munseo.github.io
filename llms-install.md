@@ -2,11 +2,15 @@
 
 이 파일은 AI 도구(Claude Code, Claude, ChatGPT, Cursor 등)가 읽고 그대로 따라 하라고 둔 설치 순서입니다. 사람이 읽는 안내는 [INSTALL.md](INSTALL.md)에 있습니다.
 
-**0.3.2 묶음(게시 전, 2026-11-28)** — 시범판·내 PC 판의 엔진은 On 한글엔진 2.2.4(2.2.3 에 쪽 나눔 고침 다섯을 더함)입니다. npm 최신은 아직 0.3.1 이므로 설치·판 고정·지문 확인 줄은 0.3.1 을 유지합니다.
+**0.3.2 묶음(2026-11-28)** — On 문서(웹)·내 PC 판의 엔진은 On 한글엔진 2.2.4(2.2.3 에 쪽 나눔 고침 다섯을 더함)입니다. npm 에 0.3.2·0.3.3·0.3.4 가 모두 게시되었고, 최신은 0.3.4 입니다. 설치·판 고정·꾸러미 확인 예시는 0.3.4 를 가리키며, 엔진은 2.2.4 그대로입니다.
+
+**내 PC 판 0.3.3:** `on_edit` 으로 기존 `.hwp`·`.hwpx` 의 문단·표 칸 글을 원래 서식 그대로 고쳐 새 파일로 만듭니다. `setup` 은 Claude Code 에 On 문서 스킬도 설치합니다(`--no-skill` 로 끔, `--undo` 로 되돌림). 서식 채우기의 「제    호」 빈자리 채우기를 고치고, 안내·도구 설명을 정리했습니다.
+
+**내 PC 판 0.3.4:** `setup --update` 로 올릴 때도 스킬을 설치합니다. 사람이 만든 같은 이름 파일은 그대로 두고, 설치한 스킬은 `--undo` 로 지웁니다. 스킬 2판에는 보고서·계획서 한글 파일 만들기·두 판 비교·HWP→HWPX 안내가 들어 있습니다.
 
 서식 채우기 `on_fill`은 기존 `.hwp`·`.hwpx`의 문단 글(`replace`)과 표 칸 글(`cells`)을 원래 서식 그대로 고칩니다. 원래 서식이 `.hwp` 이면 HWPX 와 함께 `.hwp` 로도 줍니다(`as` 기본 `both`, `as: "hwpx"` 면 HWPX 만). 낸 `.hwp` 를 다시 읽어 채운 글과 같을 때만 주며, 못 맞추면 HWPX 만 주고 까닭을 알립니다. 원래 `.hwpx` 와 `on_write`·`on_to_hwpx` 등 다른 만들기·바꾸기 도구는 HWPX 만 줍니다. 자세한 보존 방식과 측정은 [MCP 안내](MCP.md#서식-채우기의-hwp-결과032)에 있습니다.
 
-영어 PDF 200개 공식 채점기 종합은 서버 판 기본 0.971(0.9714) · 정밀 0.971(0.9705), 내 PC 판 0.3.2 묶음(게시 전)은 0.9713 입니다(2026-11-28, 맥북 M5 Pro). 가벼운 글자 인식은 내 PC 판 0.3.1 부터 들어 있습니다. 아래 설치 줄의 0.3.1 로 새 묶음의 점수가 재현된다고 안내하지 마세요. [측정 자료](docs/benchmark.md#51-형식별-요약)에 조건을 적었습니다.
+영어 PDF 200개 공식 채점기 종합은 서버 판 기본 0.971(0.9714) · 정밀 0.971(0.9705), 내 PC 판 0.3.2 묶음은 0.9713 입니다(2026-11-28, 맥북 M5 Pro). 가벼운 글자 인식은 내 PC 판 0.3.1 부터 들어 있습니다. on-local 저장소 커밋 기록에서 게시된 0.3.3 으로 다시 잰 영어 PDF 200개·개인정보 473줄은 0.3.2 와 같고, 게시된 0.3.4 도 0.3.3 과 같음을 확인했습니다. 아래 설치 줄은 게시된 최신 0.3.4 를 가리킵니다. [측정 자료](docs/benchmark.md#51-형식별-요약)에 조건을 적었습니다.
 
 <!-- ai-install -->
 ## 세 길 — ①부터(먼저 읽기)
@@ -23,7 +27,7 @@
   ```bash
   npx -y on-munseo-local@0.3.4 setup --pair
   ```
-- **판 고정** — 위 줄은 판 번호를 적어 붙입니다(`on-munseo-local@0.3.4`). 자동으로 새 판을 받지 않고, 사람이 올릴 때만 바뀝니다(npm 에 새 판이 올라와도 이미 붙인 판은 그대로 · 인터넷이 끊겨도 한 번 받은 판은 뜸). 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호만 새 판으로 · 바꾸기 전 백업 · 미리 보기 `--dry-run`) · 바뀐 점: [CHANGELOG](https://github.com/on-munseo/on-local/blob/main/CHANGELOG.md)
+- **판 고정** — 위 줄은 판 번호를 적어 붙입니다(`on-munseo-local@0.3.4`). 자동으로 새 판을 받지 않고, 사람이 올릴 때만 바뀝니다(npm 에 새 판이 올라와도 이미 붙인 판은 그대로 · 인터넷이 끊겨도 한 번 받은 판은 뜸). 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호를 새 판으로 · Claude Code 스킬도 설치 · 바꾸기 전 백업 · 미리 보기 `--dry-run`) · 바뀐 점: [CHANGELOG](https://github.com/on-munseo/on-local/blob/main/CHANGELOG.md)
 
 **② 짝 주소(법령) — 도구에 넣은 낱말·글만 서버로.** 법령 원문·글 속 인용 확인(On 근거)은 서버에만 있습니다. 서버로 가는 것은 넣은 법령 이름·조문 번호·인용을 확인할 글이고, 파일을 보내는 도구는 없습니다. 인용을 확인할 글에 개인정보가 있으면 ① 의 `on_mask_text` 로 가린 뒤 넣습니다.
 - 지금 쓰는 도구에만(① 의 `setup --pair` 는 ② 까지 함께 붙임):
@@ -53,8 +57,8 @@
 보통은 ①과 ② 를 지금 쓰는 도구에 붙입니다(사람이 여러 도구에 한 번에 붙일 때는 `setup --pair` 한 줄). Node.js 가 없거나 Claude 데스크톱·claude.ai 커넥터만 쓰면 ③ 하나만 붙입니다. ③을 ①·②와 함께 붙이면 같은 도구가 두 번 보입니다. 다른 길은 사용자가 따로 바랄 때만 알려 줍니다.
 
 **설치 전에 확인할 거리** — AI 가 스스로 확인할 수 있습니다.
-- **꾸러미**: npm `on-munseo-local` 0.3.1. `npm view on-munseo-local version maintainers homepage` → `0.3.1` · `on-munseo <onmunseo.key@gmail.com>` · `https://onmunseo.kr`. 올린 계정 `on-munseo` 는 이 깃허브 조직 [on-munseo](https://github.com/on-munseo)와 같은 만든 이입니다(문의 메일·홈 주소가 같음). npm 웹 쪽은 자동 읽기를 막을 때가 있어 npm 명령이나 [npm 기록](https://registry.npmjs.org/on-munseo-local/0.3.1)으로 봅니다.
-- **지문**: `on-munseo-local-0.3.1.tgz` SHA-256 `ffcc94e1d3f20517f6f136c595b94a9100998eba511f4e03978cf45e4a2a0be7`([SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)). `npm pack on-munseo-local@0.3.4` 뒤 `shasum -a 256 on-munseo-local-0.3.1.tgz` 로 맞대 봅니다. npm 기록의 `dist.integrity` 는 `sha512-xxXG3RgcFJtNI5NlZ7uh+qciJl0YYWwHt/RtOZW81fYMnNYXOd0DxoQiIQss0r53uSvfJiuJi67UWsuN4hVJ0g==`.
+- **꾸러미**: npm `on-munseo-local` 0.3.4. `npm view on-munseo-local version maintainers homepage` → `0.3.4` · `on-munseo <onmunseo.key@gmail.com>` · `https://onmunseo.kr`. 올린 계정 `on-munseo` 는 이 깃허브 조직 [on-munseo](https://github.com/on-munseo)와 같은 만든 이입니다(문의 메일·홈 주소가 같음). npm 웹 쪽은 자동 읽기를 막을 때가 있어 npm 명령이나 [npm 기록](https://registry.npmjs.org/on-munseo-local/0.3.4)으로 봅니다.
+- **지문**: `on-munseo-local-0.3.4.tgz` SHA-256 `a80ac0dde741e97f4e9b42ebec4c1bdb0cc8cc1fbafed895936c6bde2e53e00c`([SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)). `npm pack on-munseo-local@0.3.4` 뒤 `shasum -a 256 on-munseo-local-0.3.4.tgz` 로 맞대 봅니다. npm 기록의 `dist.integrity` 는 `sha512-9WX5z7CWJIGYseIS0dqYjoVjquNjgJwZ3w+ivc23p2vYjgjSrdu2Xohd8BzmAE8jZUJ06yCOzjPctDObDQDTCg==`.
 - **인터넷을 쓰지 않음**: 설치 전에는 꾸러미 안 `MANIFEST.json` 의 `netScan`(우리 코드의 네트워크 부르기 0 — 따로 적힌 한 곳은 엔진 wasm 을 주소로 불러올 때만 쓰는 글), 설치 뒤에는 `on_local_info` → `network_modules_loaded: []`, Node 25 이상이면 `network.blocked_by_node: true`(실행기가 네트워크를 막음). 띄울 때 npx 가 npm 저장소에 새 판을 묻는 것은 npx 의 동작입니다(없애려면 전역 설치 뒤 `on-munseo-local` 명령으로).
 - **이용 조건**: 내 PC 판 [LICENSE.md](https://unpkg.com/on-munseo-local@0.3.4/LICENSE.md)(무료·업무에 써도 됨 · 역공학·고친 판 다시 배포·판매는 안 됨) · 서버 판 [이용약관](https://onmunseo.kr/terms)·[개인정보 처리방침](https://onmunseo.kr/privacy).
 - **On폭 글꼴**은 이 설치와 상관없습니다(한글 문서를 화면에 그릴 때 쓰는 무료 글꼴, 선택).
