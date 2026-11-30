@@ -38,7 +38,21 @@
 
 쓸모가 있었다면 오른쪽 위 ★(Star)를 눌러 주세요. 공공 문서 도구를 찾는 분들이 이 저장소를 찾기 쉬워집니다.
 
-**바로 가기:** [이럴 때 쓰세요](#이럴-때-쓰세요) · [할 수 있는 일](#할-수-있는-일) · [설치 안내](#설치-안내사람ai-공통) · [믿을 근거](#믿을-근거--남이-다시-확인할-수-있는-것) · [누가 어떻게](#누가-어떻게) · [직접 잰 숫자](#직접-잰-숫자) · [한계](#한계) · [이용 조건](#이용-조건) · [열쇠 신청·문의](#문의) · [측정과 비교(참고)](#측정과-비교참고)
+## 한눈에 — On 문서가 다른 점
+
+- **같은 입력이면 늘 같은 결과.** 점검·개인정보 가리기·한글 파일 만들기는 언어 모델 없이 규칙으로 합니다. 두 번 불러 견줘 볼 수 있고, 원문에 없는 숫자·말을 넣지 않습니다. 표·그래프·체계도는 원문 숫자를 하나라도 잃으면 결과 대신 까닭을 돌려줍니다.
+- **만든 파일을 스스로 다시 읽어 확인.** 공문서 쓰기(`on_write_gov`)는 만든 한글 파일을 다시 읽어 원고와 견준 값(`check`)과 첫 쪽 그림을 함께 돌려줍니다. 이렇게 만든 공문서 30종을 한컴오피스 한글 2024 로 열어 채점하면 30종 모두 100점입니다.
+- **한 연결로 쓰기 → 결재 전 점검 → 법 인용 확인.** 공문서 꼴 한글 파일(표지·목차·□ ○ - 개조식·표·그래프·체계도)을 만들고, 공문 형식·날짜·요일·산출근거 곱셈·표 합계·증감·맞춤법·개인정보를 점검하고, 글 속 법 조항 인용을 법제처 현행 원문과 맞대어 없는 조·삭제된 조·없는 항·호까지 짚습니다.
+- **법령 원문까지.** 현행 법령 조문 확인에 더해, 의료·응급 법률 55개는 위임·개정 이유·벌칙·별표·판례 3,536건·해석례 1,051건까지 찾습니다. 바뀐 법령은 매일 밤 새로 받아 배포 때 반영합니다.
+- **문서를 남기지 않음.** 서버를 거치는 일은 국내 데이터센터 서버의 메모리에서만 처리하고 버리며, 결과 받기 주소는 15분 뒤 사라집니다. 점검·가리기는 브라우저 안에서 하고, 보안 표시가 글로 적힌 문서는 잠급니다. 문서를 컴퓨터 밖으로 보내지 않는 내 PC 판(`npx -y on-munseo-local`)도 있습니다.
+- **열쇠 없이 바로.** 웹은 로그인 없이 열고, AI 도구는 주소 하나(`https://onmunseo.kr/mcp`)로 손님 도구 38개(문서 22·법령 16)를 씁니다. MCP 공식 목록에 `io.github.on-munseo/on-document` 로 올라 있습니다.
+- **한글 프로그램 없이, 어느 기기에서나.** PC·맥·휴대폰·태블릿 브라우저에서 한글(HWP·HWPX)을 한컴과 거의 같은 쪽 나눔으로 열어 고치고 HWPX 로 저장합니다. 워드·파워포인트·엑셀·PDF 도 열어 봅니다.
+- **가볍게 돎.** 그래픽 카드 없이 CPU 2코어·메모리 2.5GB 서버에서 돌고, 한글 그리기는 1초에 약 190쪽입니다.
+- **약점과 보안 점검을 함께 공개.** 자체 보안 전수 점검(2026-11-21)에서 찾은 높음 16건을 모두 고쳐 운영 판에 넣었고, 남긴 것과 [한계](#한계)를 같은 무게로 적었습니다.
+
+> **Highlights.** Deterministic, rule-based (no LLM) checks, masking and HWPX generation — same input, same output; never adds facts not in the source. `on_write_gov` re-reads the generated HWPX and returns a source-vs-output check; 30/30 generated documents scored 100 when opened in Hancom Office Hangul 2024. One MCP endpoint covers writing → pre-approval checks (format, dates, weekdays, arithmetic, table totals, spelling, PII) → statute citation checks against the official current text. Documents are processed in memory on a server in Korea and not stored; result links expire in 15 minutes; an offline package keeps documents on your machine. 38 guest tools with no key at `https://onmunseo.kr/mcp`; listed in the official MCP registry as `io.github.on-munseo/on-document`.
+
+**바로 가기:** [한눈에](#한눈에--on-문서가-다른-점) · [이럴 때 쓰세요](#이럴-때-쓰세요) · [할 수 있는 일](#할-수-있는-일) · [설치 안내](#설치-안내사람ai-공통) · [믿을 근거](#믿을-근거--남이-다시-확인할-수-있는-것) · [누가 어떻게](#누가-어떻게) · [직접 잰 숫자](#직접-잰-숫자) · [한계](#한계) · [이용 조건](#이용-조건) · [열쇠 신청·문의](#문의) · [측정과 비교(참고)](#측정과-비교참고)
 
 ## 이럴 때 쓰세요
 
