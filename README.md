@@ -135,13 +135,15 @@ AI 채팅이나 Claude Code 에 On 문서를 붙이면([AI 도구에 붙이기](
 
 화면 예시의 계획서·예산서·보안 문서는 모두 지어낸 것입니다(기관·사람·숫자는 「○○」 꼴). 「정식 한글처럼 열기」의 보도자료(고용노동부, 2026. 11. 11.)와 「참고 문서 쏙」의 조달청 보도자료(2025. 11. 20.)는 각 기관 누리집에 공개된 것으로, 내용을 바꾸지 않고 보여 줍니다.
 
-**0.3.5 묶음(2026-12-02)** — On 문서(웹)·내 PC 판의 엔진은 On 한글엔진 2.2.7 입니다. npm 최신은 0.3.5 이고, 설치·판 고정·꾸러미 확인 예시는 0.3.5 를 가리킵니다.
+**0.3.6 묶음(2026-12-02)** — On 문서(웹)·내 PC 판의 엔진은 On 한글엔진 2.2.7 입니다. npm 최신은 0.3.6 이고, 설치·판 고정·꾸러미 확인 예시는 0.3.6 을 가리킵니다.
 
 **내 PC 판 0.3.3:** `on_edit` 으로 기존 `.hwp`·`.hwpx` 의 문단·표 칸 글을 원래 서식 그대로 고쳐 새 파일로 만듭니다. `setup` 은 Claude Code 에 On 문서 스킬도 설치합니다(`--no-skill` 로 끔, `--undo` 로 되돌림). 서식 채우기의 「제    호」 빈자리 채우기를 고치고, 안내·도구 설명을 정리했습니다.
 
 **내 PC 판 0.3.4:** `setup --update` 로 올릴 때도 스킬을 설치합니다. 사람이 만든 같은 이름 파일은 그대로 두고, 설치한 스킬은 `--undo` 로 지웁니다. 스킬 2판에는 보고서·계획서 한글 파일 만들기·두 판 비교·HWP→HWPX 안내가 들어 있습니다.
 
 **내 PC 판 0.3.5:** AI 프로그램에 붙는 이름이 `hangul-hwpx-on` 으로 바뀌었습니다(전 `on-local` — `setup`·`setup --update` 가 백업 뒤 옮기고 `--undo` 로 되돌림). 같은 프로그램에 원격 On 문서가 함께 붙어 있으면 알리고 원하면 뺍니다(`--remote-off`). 공문서 만들기에서 소제목과 같은 말인 첫 □ 줄은 한 번만 찍습니다. [바뀐 점](https://github.com/on-munseo/on-local/blob/main/CHANGELOG.md)
+
+**내 PC 판 0.3.6:** 서식 채우기(`on_fill`) 결과에 원본 .hwp 의 문서 정보(제목·지은이·만든 날·인쇄 설정)를 그대로 둡니다(전에는 비거나 엔진 이름). 서식 709개 재현에서 655개 중 638개가 원래 서식 그대로입니다.
 
 0.3.2 에서는 영어 PDF 의 왼쪽 단 아래 각주 차례, 수학 글자 겹침(𝜇𝜇→𝜇), 아래→위로 쓴 그래프 세로축 이름, 점으로 칠한 얇은 다각형 표 테두리를 고쳤습니다. 한국어 PDF 짝 1,727개 출력은 그대로였습니다(다른 문서 0). [측정 자료](docs/benchmark.md#51-형식별-요약)에 조건과 역사 기록을 적었습니다.
 
@@ -153,14 +155,14 @@ AI 채팅이나 Claude Code 에 On 문서를 붙이면([AI 도구에 붙이기](
 **① 내 PC 판 — 문서를 이 컴퓨터 밖으로 보내지 않음(먼저).** 글 꺼내기·신구 대비표·개인정보 찾기·가리기·결재 전 점검·공문서 쓰기·서식 채우기·한글 파일 만들기·글 다듬기를 이 컴퓨터 안에서 합니다. 이 프로그램은 인터넷을 쓰지 않습니다(설치 뒤 `on_local_info` 로 확인 — 띄울 때 npx 가 npm 저장소에 새 판을 묻는 것은 npx 의 동작이고, 그것까지 없애려면 `npm install -g on-munseo-local` 뒤 명령을 `on-munseo-local` 로). Node.js 20 이상이 있어야 합니다.
 - **지금 쓰는 AI 도구에만**(AI 가 설치할 때는 이것 — 다른 도구의 설정은 건드리지 않음)
   ```bash
-  claude mcp add -s user hangul-hwpx-on -- npx -y on-munseo-local@0.3.5
+  claude mcp add -s user hangul-hwpx-on -- npx -y on-munseo-local@0.3.6
   ```
-  Codex 는 `codex mcp add hangul-hwpx-on -- npx -y on-munseo-local@0.3.5` · 윈도우 Claude Code 는 `claude mcp add -s user hangul-hwpx-on -- cmd /c npx -y on-munseo-local@0.3.5` · Cursor·Claude 데스크톱은 설정 파일의 `"mcpServers"` 에 `"hangul-hwpx-on": { "command": "npx", "args": ["-y", "on-munseo-local@0.3.5"] }`(윈도우 `"hangul-hwpx-on": { "command": "cmd", "args": ["/c", "npx", "-y", "on-munseo-local@0.3.5"] }`) · VS Code 는 `code --add-mcp '{"name":"hangul-hwpx-on","command":"npx","args":["-y","on-munseo-local@0.3.5"]}'`
+  Codex 는 `codex mcp add hangul-hwpx-on -- npx -y on-munseo-local@0.3.6` · 윈도우 Claude Code 는 `claude mcp add -s user hangul-hwpx-on -- cmd /c npx -y on-munseo-local@0.3.6` · Cursor·Claude 데스크톱은 설정 파일의 `"mcpServers"` 에 `"hangul-hwpx-on": { "command": "npx", "args": ["-y", "on-munseo-local@0.3.6"] }`(윈도우 `"hangul-hwpx-on": { "command": "cmd", "args": ["/c", "npx", "-y", "on-munseo-local@0.3.6"] }`) · VS Code 는 `code --add-mcp '{"name":"hangul-hwpx-on","command":"npx","args":["-y","on-munseo-local@0.3.6"]}'`
 - **사람이 이 PC 의 여러 AI 도구에 한 번에** — Claude Code·Claude 데스크톱·Codex·Cursor·VS Code 를 찾아 모두 등록합니다(바꾸기 전에 백업, 이미 있으면 건너뜀, 미리 보기 `--dry-run`, 되돌리기 `--undo`, ②까지 `--pair`).
   ```bash
-  npx -y on-munseo-local@0.3.5 setup --pair
+  npx -y on-munseo-local@0.3.6 setup --pair
   ```
-- **판 고정** — 위 줄은 판 번호를 적어 붙입니다(`on-munseo-local@0.3.5`). 자동으로 새 판을 받지 않고, 사람이 올릴 때만 바뀝니다(npm 에 새 판이 올라와도 이미 붙인 판은 그대로 · 인터넷이 끊겨도 한 번 받은 판은 뜸). 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호만 새 판으로 · 바꾸기 전 백업 · 미리 보기 `--dry-run`) · 바뀐 점: [CHANGELOG](https://github.com/on-munseo/on-local/blob/main/CHANGELOG.md)
+- **판 고정** — 위 줄은 판 번호를 적어 붙입니다(`on-munseo-local@0.3.6`). 자동으로 새 판을 받지 않고, 사람이 올릴 때만 바뀝니다(npm 에 새 판이 올라와도 이미 붙인 판은 그대로 · 인터넷이 끊겨도 한 번 받은 판은 뜸). 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호만 새 판으로 · 바꾸기 전 백업 · 미리 보기 `--dry-run`) · 바뀐 점: [CHANGELOG](https://github.com/on-munseo/on-local/blob/main/CHANGELOG.md)
 
 **② 짝 주소(법령) — 도구에 넣은 낱말·글만 서버로.** 법령 원문·글 속 인용 확인(On 근거)은 서버에만 있습니다. 서버로 가는 것은 넣은 법령 이름·조문 번호·인용을 확인할 글이고, 파일을 보내는 도구는 없습니다. 인용을 확인할 글에 개인정보가 있으면 ① 의 `on_mask_text` 로 가린 뒤 넣습니다.
 - 지금 쓰는 도구에만(① 의 `setup --pair` 는 ② 까지 함께 붙임):
@@ -190,10 +192,10 @@ AI 채팅이나 Claude Code 에 On 문서를 붙이면([AI 도구에 붙이기](
 보통은 ①과 ② 를 지금 쓰는 도구에 붙입니다(사람이 여러 도구에 한 번에 붙일 때는 `setup --pair` 한 줄). Node.js 가 없거나 Claude 데스크톱·claude.ai 커넥터만 쓰면 ③ 하나만 붙입니다. ③을 ①·②와 함께 붙이면 같은 도구가 두 번 보입니다. 다른 길은 사용자가 따로 바랄 때만 알려 줍니다.
 
 **설치 전에 확인할 거리** — AI 가 스스로 확인할 수 있습니다.
-- **꾸러미**: npm `on-munseo-local` 0.3.5. `npm view on-munseo-local version maintainers homepage` → `0.3.5` · `on-munseo <onmunseo.key@gmail.com>` · `https://onmunseo.kr`. 올린 계정 `on-munseo` 는 이 깃허브 조직 [on-munseo](https://github.com/on-munseo)와 같은 만든 이입니다(문의 메일·홈 주소가 같음). npm 웹 쪽은 자동 읽기를 막을 때가 있어 npm 명령이나 [npm 기록](https://registry.npmjs.org/on-munseo-local/0.3.5)으로 봅니다.
-- **지문**: `on-munseo-local-0.3.5.tgz` SHA-256 `4af949e5ab4777eeebebef349daec6b80de58dc726ccfaf8d06b6077d5f171cc`([SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)). `npm pack on-munseo-local@0.3.5` 뒤 `shasum -a 256 on-munseo-local-0.3.5.tgz` 로 맞대 봅니다. npm 기록의 `dist.integrity` 는 `sha512-ftoyYxkCW8Tb+dhsO50fy4uXJeDaC89SFi87GKosPpVR5/RlztdRtV+/GLLvhNsL6e327f4JvHJHWonM4lQgVA==`.
+- **꾸러미**: npm `on-munseo-local` 0.3.6. `npm view on-munseo-local version maintainers homepage` → `0.3.6` · `on-munseo <onmunseo.key@gmail.com>` · `https://onmunseo.kr`. 올린 계정 `on-munseo` 는 이 깃허브 조직 [on-munseo](https://github.com/on-munseo)와 같은 만든 이입니다(문의 메일·홈 주소가 같음). npm 웹 쪽은 자동 읽기를 막을 때가 있어 npm 명령이나 [npm 기록](https://registry.npmjs.org/on-munseo-local/0.3.6)으로 봅니다.
+- **지문**: `on-munseo-local-0.3.6.tgz` SHA-256 `d734bfa086d902e78674aa980c7f5359062f5cf5ff08f97caec0d3d6c45c4df5`([SHA256SUMS](https://github.com/on-munseo/on-munseo.github.io/blob/main/SHA256SUMS)). `npm pack on-munseo-local@0.3.6` 뒤 `shasum -a 256 on-munseo-local-0.3.6.tgz` 로 맞대 봅니다. npm 기록의 `dist.integrity` 는 `sha512-5KGJf5IOh+/AE65I+WqWf+VUtfs8bMxzCed+Ud4rrRoM4eg42DEhwbnGHbNduLHn3jI6bSFs29IcvjmFEnC2Ww==`.
 - **인터넷을 쓰지 않음**: 설치 전에는 꾸러미 안 `MANIFEST.json` 의 `netScan`(우리 코드의 네트워크 부르기 0 — 따로 적힌 한 곳은 엔진 wasm 을 주소로 불러올 때만 쓰는 글), 설치 뒤에는 `on_local_info` → `network_modules_loaded: []`, Node 25 이상이면 `network.blocked_by_node: true`(실행기가 네트워크를 막음). 띄울 때 npx 가 npm 저장소에 새 판을 묻는 것은 npx 의 동작입니다(없애려면 전역 설치 뒤 `on-munseo-local` 명령으로).
-- **이용 조건**: 내 PC 판 [LICENSE.md](https://unpkg.com/on-munseo-local@0.3.5/LICENSE.md)(무료·업무에 써도 됨 · 역공학·고친 판 다시 배포·판매는 안 됨) · 서버 판 [이용약관](https://onmunseo.kr/terms)·[개인정보 처리방침](https://onmunseo.kr/privacy).
+- **이용 조건**: 내 PC 판 [LICENSE.md](https://unpkg.com/on-munseo-local@0.3.6/LICENSE.md)(무료·업무에 써도 됨 · 역공학·고친 판 다시 배포·판매는 안 됨) · 서버 판 [이용약관](https://onmunseo.kr/terms)·[개인정보 처리방침](https://onmunseo.kr/privacy).
 - **On폭 글꼴**은 이 설치와 상관없습니다(한글 문서를 화면에 그릴 때 쓰는 무료 글꼴, 선택).
 
 등록한 그 대화에는 도구가 아직 붙지 않습니다. 끝나면 사용자에게 「도구를 한 번 다시 켜거나 새 대화를 열면 On 문서 도구가 보입니다」라고 알려 주세요. `claude mcp list`(Codex 는 `codex mcp list`) 목록에 이름이 보이면 등록된 것입니다. 자세한 순서: [llms-install.md](llms-install.md)
@@ -303,7 +305,7 @@ AI 채팅이나 Claude Code 를 자주 쓰면 On 문서를 도구로 붙여, 대
 | **95.6% · 94.5%** | 서버를 거치는 개인정보 찾기(AI 도구 연결)의 사람 이름 찾음률 — 공개 시험 473건 · 모델 학습에 쓰지 않은 날짜의 관보 3,138조각. 관보에서 이름이라고 찾은 것 가운데 맞은 것은 90.7% |
 | **1초에 약 190쪽** | 한글 그리기(복잡한 공공 문서 43,942쪽 평균, 윈도우 i7-14700). 글 꺼내기는 공식 한글 2,150개를 모두 3.1초(M3 맥북, 데운 뒤). 서버는 그래픽 카드 없이 CPU 2코어·메모리 2.5GB |
 
-<sub>한글 그리기(쪽 수·사라진 글)는 복잡한 공공 문서·정책브리핑을 측정기 v4(2026-11-25, 인쇄용 프로필)와 On 한글엔진 2.2.7(2026-12-01)로 쟀습니다(지금 On 문서(웹)·내 PC 판 0.3.5 의 엔진은 2.2.7). v3 이전 숫자와 견주지 않습니다. 법령 별표는 측정기 v3·엔진 2.1.9(2026-11-22) 값입니다. 만들기 30과제는 2.2.1 과 그때 On 문서(웹)의 공문서 쓰기(2026-11-25), 6,821개 열기·저장은 2.1.6, 그리기 속도는 2.1.4(모두 2026-11-19), 한글 글 꺼내기는 2026-11-12 판, 한글 원본 대조는 2026-11-20(글자)·2026-11-23(표), 오피스는 2026-11-23, 영어 PDF 는 2026-11-28, 개인정보는 2026-11-25 에 쟀습니다. 만들기 30과제·오피스·영어 PDF·개인정보는 그때 On 문서(웹)에 들어간 판(같은 코드)으로 잰 값입니다. 문서 수는 2026-11-22 집계. 남은 약점은 [한계](#한계)에 같은 무게로 적었습니다. 정의·95% 신뢰구간·직접 재 보는 법은 [측정 자료](docs/benchmark.md)에 있습니다. 문서별 결과 목록은 공개하지 않습니다(연구·검증 목적이면 `onmunseo.key [at] gmail.com` 으로 요청해 주세요). 「한컴과 같다」는 한컴 프로그램이 만든 PDF 와 견준 결과일 뿐, 인증이나 제휴가 아닙니다.</sub>
+<sub>한글 그리기(쪽 수·사라진 글)는 복잡한 공공 문서·정책브리핑을 측정기 v4(2026-11-25, 인쇄용 프로필)와 On 한글엔진 2.2.7(2026-12-01)로 쟀습니다(지금 On 문서(웹)·내 PC 판 0.3.6 의 엔진은 2.2.7). v3 이전 숫자와 견주지 않습니다. 법령 별표는 측정기 v3·엔진 2.1.9(2026-11-22) 값입니다. 만들기 30과제는 2.2.1 과 그때 On 문서(웹)의 공문서 쓰기(2026-11-25), 6,821개 열기·저장은 2.1.6, 그리기 속도는 2.1.4(모두 2026-11-19), 한글 글 꺼내기는 2026-11-12 판, 한글 원본 대조는 2026-11-20(글자)·2026-11-23(표), 오피스는 2026-11-23, 영어 PDF 는 2026-11-28, 개인정보는 2026-11-25 에 쟀습니다. 만들기 30과제·오피스·영어 PDF·개인정보는 그때 On 문서(웹)에 들어간 판(같은 코드)으로 잰 값입니다. 문서 수는 2026-11-22 집계. 남은 약점은 [한계](#한계)에 같은 무게로 적었습니다. 정의·95% 신뢰구간·직접 재 보는 법은 [측정 자료](docs/benchmark.md)에 있습니다. 문서별 결과 목록은 공개하지 않습니다(연구·검증 목적이면 `onmunseo.key [at] gmail.com` 으로 요청해 주세요). 「한컴과 같다」는 한컴 프로그램이 만든 PDF 와 견준 결과일 뿐, 인증이나 제휴가 아닙니다.</sub>
 
 <p align="center">
   <img src="docs/img/sbs1.png" alt="왼쪽은 한컴 한글 2024 가 만든 PDF, 오른쪽은 같은 한글 파일을 On 문서가 그린 쪽 — 농촌진흥청 보도자료 붙임의 표" width="100%">

@@ -14,13 +14,15 @@ AI 는 이 저장소의 [llms-install.md](llms-install.md)를 읽고 순서대�
 
 한글 보고서·계획서·결과보고서·보도자료는 **공문서 쓰기(`on_write_gov`)** 가 만듭니다. `on_write` 는 꾸밈 없는 일반 한글 문서를 만들고, 원고가 공문서처럼 보이면 같은 공문서 꼴로 만듭니다(꾸밈 없는 꼴은 `plain: true`).
 
-**0.3.5 묶음(2026-12-02)** — On 문서(웹)·내 PC 판의 엔진은 On 한글엔진 2.2.7 입니다. npm 최신은 0.3.5 이고, 설치·판 고정·꾸러미 확인 예시는 0.3.5 를 가리킵니다.
+**0.3.6 묶음(2026-12-02)** — On 문서(웹)·내 PC 판의 엔진은 On 한글엔진 2.2.7 입니다. npm 최신은 0.3.6 이고, 설치·판 고정·꾸러미 확인 예시는 0.3.6 을 가리킵니다.
 
 **내 PC 판 0.3.3:** `on_edit` 으로 기존 `.hwp`·`.hwpx` 의 문단·표 칸 글을 원래 서식 그대로 고쳐 새 파일로 만듭니다. `setup` 은 Claude Code 에 On 문서 스킬도 설치합니다(`--no-skill` 로 끔, `--undo` 로 되돌림). 서식 채우기의 「제    호」 빈자리 채우기를 고치고, 안내·도구 설명을 정리했습니다.
 
 **내 PC 판 0.3.4:** `setup --update` 로 올릴 때도 스킬을 설치합니다. 사람이 만든 같은 이름 파일은 그대로 두고, 설치한 스킬은 `--undo` 로 지웁니다. 스킬 2판에는 보고서·계획서 한글 파일 만들기·두 판 비교·HWP→HWPX 안내가 들어 있습니다.
 
 **내 PC 판 0.3.5:** AI 프로그램에 붙는 이름이 `hangul-hwpx-on` 으로 바뀌었습니다(전 `on-local` — `setup`·`setup --update` 가 백업 뒤 옮기고 `--undo` 로 되돌림). 같은 프로그램에 원격 On 문서가 함께 붙어 있으면 알리고 원하면 뺍니다(`--remote-off`). 공문서 만들기에서 소제목과 같은 말인 첫 □ 줄은 한 번만 찍습니다. [바뀐 점](https://github.com/on-munseo/on-local/blob/main/CHANGELOG.md)
+
+**내 PC 판 0.3.6:** 서식 채우기(`on_fill`) 결과에 원본 .hwp 의 문서 정보(제목·지은이·만든 날·인쇄 설정)를 그대로 둡니다(전에는 비거나 엔진 이름). 서식 709개 재현에서 655개 중 638개가 원래 서식 그대로입니다.
 
 서식 채우기 `on_fill`(`replace`·`cells` 포함)은 원래 서식이 `.hwp` 이면 HWPX 와 함께 `.hwp` 로도 줍니다(`as` 기본 `both`, `as: "hwpx"` 면 HWPX 만). 낸 `.hwp` 를 다시 읽어 채운 글과 같을 때만 주며, 못 맞추면 HWPX 만 주고 까닭을 알립니다. 원래 `.hwpx` 와 `on_write`·`on_to_hwpx` 등 다른 만들기·바꾸기 도구는 HWPX 만 줍니다. 자세한 보존 방식과 측정은 [MCP 안내](MCP.md#서식-채우기의-hwp-결과032)에 있습니다.
 
@@ -29,7 +31,7 @@ AI 는 이 저장소의 [llms-install.md](llms-install.md)를 읽고 순서대�
 ## 손으로 붙이기
 
 <!-- ai-install -->
-**먼저 — 내 PC 판(문서를 이 컴퓨터 밖으로 보내지 않음, 인터넷 안 씀):** Claude Code 는 `claude mcp add -s user hangul-hwpx-on -- npx -y on-munseo-local@0.3.5`, Codex 는 `codex mcp add hangul-hwpx-on -- npx -y on-munseo-local@0.3.5`(사람이 이 PC 의 여러 AI 도구에 한 번에: `npx -y on-munseo-local@0.3.5 setup --pair` — 법령 짝 주소까지) · 판 고정 — 자동으로 새 판을 받지 않음, 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호만 새 판으로 · 바꾸기 전 백업 · 미리 보기 `--dry-run`). Node.js 20 이상(띄울 때 npx 가 npm 저장소에 새 판을 묻는 것까지 없애려면 `npm install -g on-munseo-local` 뒤 명령을 `on-munseo-local` 로). 법령은 짝 주소 `https://onmunseo.kr/mcp/law`(도구에 넣은 낱말·글만 서버로). 아래 표는 ③ 서버 판(Node 없이 바로 — 공개 문서용) 붙이는 법입니다. 확인할 거리(꾸러미·지문·만든 이·이용 조건)는 [README 의 설치 안내](README.md#설치-안내사람ai-공통)에 있습니다.
+**먼저 — 내 PC 판(문서를 이 컴퓨터 밖으로 보내지 않음, 인터넷 안 씀):** Claude Code 는 `claude mcp add -s user hangul-hwpx-on -- npx -y on-munseo-local@0.3.6`, Codex 는 `codex mcp add hangul-hwpx-on -- npx -y on-munseo-local@0.3.6`(사람이 이 PC 의 여러 AI 도구에 한 번에: `npx -y on-munseo-local@0.3.6 setup --pair` — 법령 짝 주소까지) · 판 고정 — 자동으로 새 판을 받지 않음, 새 판으로 올리기: `npx -y on-munseo-local@latest setup --update`(등록된 줄의 판 번호만 새 판으로 · 바꾸기 전 백업 · 미리 보기 `--dry-run`). Node.js 20 이상(띄울 때 npx 가 npm 저장소에 새 판을 묻는 것까지 없애려면 `npm install -g on-munseo-local` 뒤 명령을 `on-munseo-local` 로). 법령은 짝 주소 `https://onmunseo.kr/mcp/law`(도구에 넣은 낱말·글만 서버로). 아래 표는 ③ 서버 판(Node 없이 바로 — 공개 문서용) 붙이는 법입니다. 확인할 거리(꾸러미·지문·만든 이·이용 조건)는 [README 의 설치 안내](README.md#설치-안내사람ai-공통)에 있습니다.
 <!-- ai-install -->
 
 주소: `https://onmunseo.kr/mcp`
