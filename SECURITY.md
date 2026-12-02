@@ -1,6 +1,6 @@
 # 보안 문제 알리기
 
-On 문서(웹 시범판 `https://onmunseo.kr` · AI 도구 연결 `https://onmunseo.kr/mcp` · 내 PC 판 npm `on-munseo-local` · 이 조직의 저장소)에서 보안 문제를 찾으면 알려 주세요.
+On 문서(웹 `https://onmunseo.kr` · AI 도구 연결 `https://onmunseo.kr/mcp` · 내 PC 판 npm `on-munseo-local` · 이 조직의 저장소)에서 보안 문제를 찾으면 알려 주세요.
 
 ## 알리는 곳
 
