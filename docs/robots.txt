@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://on-munseo.github.io/sitemap.xml
