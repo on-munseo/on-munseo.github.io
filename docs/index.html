@@ -87,13 +87,20 @@ footer p{margin:6px 0}
 .feat figure img{border:0;border-radius:8px}
 .feat figcaption b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 ul.plain li b{color:var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.vids figure{margin:0}
+.vids video{width:100%;height:auto;aspect-ratio:9/16;border-radius:var(--r);background:var(--teal);display:block}
+.vids figcaption{margin-top:8px;font-size:14px;color:var(--ink2)}
+.vids figcaption b{display:block;color:var(--teal);font-size:15px}
+@media (max-width:720px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.vids{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><span class="mark">On</span>On 문서</a>
   <nav aria-label="쪽 안 차례">
-    <a href="#numbers">잰 숫자</a><a href="#when">이럴 때</a><a href="#do">할 수 있는 일</a><a href="#how">누가 어떻게</a><a href="#doc">문서 다루기</a><a href="#limits">한계</a><a href="#terms">이용 조건</a><a href="benchmark.html">측정 자료</a><a href="#faq">자주 묻는 것</a>
+    <a href="#numbers">잰 숫자</a><a href="#video">영상</a><a href="#when">이럴 때</a><a href="#do">할 수 있는 일</a><a href="#how">누가 어떻게</a><a href="#doc">문서 다루기</a><a href="#limits">한계</a><a href="#terms">이용 조건</a><a href="benchmark.html">측정 자료</a><a href="#faq">자주 묻는 것</a>
   </nav>
 </div></header>
 
@@ -141,6 +148,16 @@ ul.plain li b{color:var(--ink)}
 
 <section id="demo" class="demo"><div class="wrap">
   <figure><img src="img/demo_check.gif" alt="가상 계획서의 틀린 날짜·요일·합계·개인 휴대전화·맞춤법을 하나씩 짚고, 한 번에 고치기를 누른 뒤 점수가 54에서 76으로 오르는 모습" loading="lazy" width="900" height="563"><figcaption>가상 계획서를 열면 틀린 곳이 짚히고, 「한 번에 고치기」를 누르면 그 자리에서 고쳐집니다. 요일·합계처럼 사람이 봐야 할 곳은 남겨 둡니다.</figcaption></figure>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <h2>1분 안팎 영상 세 편</h2>
+  <div class="vids">
+    <figure><video controls playsinline preload="none" poster="video/mcp.jpg" width="720" height="1280"><source src="video/mcp.mp4" type="video/mp4"></video><figcaption><b>AI 채팅에서 한글 파일로 · 58초</b>제미나이·ChatGPT·Claude 에 MCP 주소 한 줄을 붙이고 「한글 파일로 만들어 줘」라고 하면 그래프·표·체계도가 든 한글 파일이 나옵니다.</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="video/parse.jpg" width="720" height="1280"><source src="video/parse.mp4" type="video/mp4"></video><figcaption><b>어떤 문서든 읽기 · 34초</b>한글·PDF·워드·엑셀·PPT의 글과 표, 손글씨 사진까지 큰 AI 모델·그래픽 카드 없이 읽습니다.</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="video/web.jpg" width="720" height="1280"><source src="video/web.mp4" type="video/mp4"></video><figcaption><b>AI 구독 없이 웹에서 · 43초</b>한글 프로그램이나 AI 구독이 없어도 onmunseo.kr 에서 같은 일을 합니다.</figcaption></figure>
+  </div>
+  <p class="small">영상 속 예시 문서와 숫자는 가상 자료(○○시)이고, 성능 숫자는 위 「직접 잰 숫자」와 같습니다.</p>
 </div></section>
 
 <section id="when"><div class="wrap">
