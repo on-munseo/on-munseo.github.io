@@ -11,6 +11,9 @@
 > On 문서 (On Document) is a browser-based tool to open, edit, and check Korean HWP/HWPX, PDF, and Office documents before approval, without the Hancom word processor. Checks run without AI.
 > Use it: web app https://onmunseo.kr/app/ · remote MCP https://onmunseo.kr/mcp · offline MCP npx -y on-munseo-local (documents never leave your computer).
 > This repository holds the guide only; the service source is not public.
+> Listed in the Claude connector directory (community) as "On 문서" and in the Claude plugin directory as "On Munseo".
+
+<p align="center"><b>Claude 커넥터 목록(커뮤니티)·Claude 플러그인 목록에 올라 있습니다.</b><br>클로드는 설정 → 커넥터 → 「커넥터 둘러보기」에서 <b>On 문서</b>를 찾아 「연결」 · Claude Code 는 플러그인 <b>On Munseo</b> · 목록에 안 보이면 <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=On%20%EB%AC%B8%EC%84%9C&connectorUrl=https%3A%2F%2Fonmunseo.kr%2Fmcp">클로드에 바로 추가</a></p>
 
 <p align="center">
   <a href="https://onmunseo.kr/app/"><b>웹에서 바로 쓰기</b></a>
@@ -54,7 +57,7 @@
 - **한 연결로 쓰기 → 결재 전 점검 → 법 인용 확인.** 공문서 꼴 한글 파일(표지·목차·□ ○ - 개조식·표·그래프·체계도)을 만들고, 공문 형식·날짜·요일·산출근거 곱셈·표 합계·증감·맞춤법·개인정보를 점검하고, 글 속 법 조항 인용을 법제처 현행 원문과 맞대어 없는 조·삭제된 조·없는 항·호까지 짚습니다.
 - **법령 원문까지.** 현행 법령 조문 확인에 더해, 의료·응급 법률 55개는 위임·개정 이유·벌칙·별표·판례 3,536건·해석례 1,051건까지 찾습니다. 바뀐 법령은 매일 밤 새로 받아 배포 때 반영합니다.
 - **문서를 남기지 않음.** 서버를 거치는 일은 국내 데이터센터 서버의 메모리에서만 처리하고 버리며, 결과 받기 주소는 15분 뒤 사라집니다. 점검·가리기는 브라우저 안에서 하고, 보안 표시가 글로 적힌 문서는 잠급니다. 문서를 컴퓨터 밖으로 보내지 않는 내 PC 판(`npx -y on-munseo-local`)도 있습니다.
-- **열쇠 없이 바로.** 웹은 로그인 없이 열고, AI 도구는 주소 하나(`https://onmunseo.kr/mcp`)로 손님 도구 38개(문서 22·법령 16)를 씁니다. MCP 공식 목록에 `io.github.on-munseo/on-document` 로 올라 있습니다.
+- **열쇠 없이 바로.** 웹은 로그인 없이 열고, AI 도구는 주소 하나(`https://onmunseo.kr/mcp`)로 모든 도구 44개(문서 28·법령 16 — 열쇠가 있을 때와 같음)를 씁니다. Claude 커넥터 목록(커뮤니티)·Claude 플러그인 목록·MCP 레지스트리(`io.github.on-munseo/on-document`)에 올라 있습니다.
 - **한글 프로그램 없이, 어느 기기에서나.** PC·맥·휴대폰·태블릿 브라우저에서 한글(HWP·HWPX)을 한컴과 거의 같은 쪽 나눔으로 열어 고치고 HWPX 로 저장합니다. 워드·파워포인트·엑셀·PDF 도 열어 봅니다.
 - **가볍게 돎.** 그래픽 카드 없이 CPU 2코어·메모리 2.5GB 서버에서 돌고, 한글 그리기는 1초에 약 190쪽입니다.
 - **약점과 보안 점검을 함께 공개.** 자체 보안 전수 점검(2026-11-21)에서 찾은 높음 16건을 모두 고쳐 운영 판에 넣었고, 남긴 것과 [한계](#한계)를 같은 무게로 적었습니다.
@@ -198,7 +201,7 @@ AI 채팅이나 Claude Code 에 On 문서를 붙이면([AI 도구에 붙이기](
   C="${CODEX_HOME:-$HOME/.codex}"; mkdir -p "$C"; touch "$C/config.toml"; if ! (cd / && codex mcp get on-document >/dev/null 2>&1); then if cp "$C/config.toml" "$C/config.toml.bak-on-document"; then printf '\n[mcp_servers.on-document]\nurl = "https://onmunseo.kr/mcp"\n' >> "$C/config.toml"; (cd / && codex mcp get on-document >/dev/null 2>&1) || { cp "$C/config.toml.bak-on-document" "$C/config.toml"; echo "자동으로 더하지 못했습니다 — config.toml 에 손으로 더해 주세요"; }; else echo "백업을 만들지 못해 그만둡니다 — config.toml 은 그대로입니다"; fi; fi; (cd / && codex mcp get on-document)
   ```
   윈도우이거나 명령 줄 `codex` 가 없는 곳(IDE 확장만)은 그 파일 끝에 `[mcp_servers.on-document]`·`url = "https://onmunseo.kr/mcp"` 두 줄을 손으로 더합니다(파일에 `mcp_servers = { … }` 한 줄 표가 이미 있으면 그 안에 `on-document = { url = "https://onmunseo.kr/mcp" }` 를 더함).
-- **Cursor** `"on-document": { "url": "https://onmunseo.kr/mcp" }` · **VS Code** `code --add-mcp '{"name":"on-document","type":"http","url":"https://onmunseo.kr/mcp"}'` · **Claude 데스크톱·claude.ai**(사람이 화면에서) 설정 → 커넥터 → 맞춤 커넥터 추가 → 이름 `On 문서`, 주소 `https://onmunseo.kr/mcp` → 「연결」
+- **Cursor** `"on-document": { "url": "https://onmunseo.kr/mcp" }` · **VS Code** `code --add-mcp '{"name":"on-document","type":"http","url":"https://onmunseo.kr/mcp"}'` · **Claude 데스크톱·claude.ai**(사람이 화면에서) 설정 → 커넥터 → 「커넥터 둘러보기」에서 `On 문서` 를 찾아 「연결」(Claude 커넥터 목록 등재) · 열쇠로 쓰려면 맞춤 커넥터 추가 → 이름 `On 문서`, 주소 `https://onmunseo.kr/mcp` → 「연결」
 
 보통은 ①과 ② 를 지금 쓰는 도구에 붙입니다(사람이 여러 도구에 한 번에 붙일 때는 `setup --pair` 한 줄). Node.js 가 없거나 Claude 데스크톱·claude.ai 커넥터만 쓰면 ③ 하나만 붙입니다. ③을 ①·②와 함께 붙이면 같은 도구가 두 번 보입니다. 다른 길은 사용자가 따로 바랄 때만 알려 줍니다.
 
@@ -250,7 +253,7 @@ AI 채팅이나 Claude Code 에 On 문서를 붙이면([AI 도구에 붙이기](
 
 - **로그인 없이(손님):** 열쇠 없이 바로 씁니다. 한글 열기·고치기·점검·저장은 이 브라우저 안에서 하고 서버로 보내지 않습니다. 손님이 고친 문서와 최근 파일은 창을 닫으면 지워지고, 「이 기기에 기억하기」를 켤 때만 이 기기에 남습니다.
 - **손님 하루 몫:** 서버를 거치는 일(첨부 글 꺼내기·한글 파일 만들기·AI 도구 연결)은 한 주소에서 하루 100번·1분에 12번(AI 도구의 법령 도구는 따로 하루 200번·1분에 30번), 파일 하나 6MB까지입니다. Claude 앱으로 AI 도구를 붙이면 주소 대신 연결마다 셉니다. 바꿔 쓰기 도우미는 하루 20번, 도우미에게 맡기기는 하루 3번입니다. 손님 전체의 하루 몫이 차면 한국 시간 자정까지 닫힙니다.
-- **열쇠가 있어야 하는 것:** 사진·스캔 글자 인식, PDF 정밀 읽기(그림 속 글·표까지), 워드·PPT·PDF 를 한글로 바꿔 고치기, 함께 고치기, AI 도구 연결의 나머지 도구 5개(한글로 바꾸기·PDF·쪽 그림 둘·도장), 더 큰 파일과 넉넉한 하루 몫. 열쇠 신청: `onmunseo.key [at] gmail.com`(제목에 「On 문서 열쇠 신청」)
+- **열쇠가 있어야 하는 것:** 웹 화면의 사진·스캔 글자 인식과 PDF 정밀 읽기, 워드·PPT·PDF 를 한글로 바꿔 고치기(웹 화면), 함께 고치기, 더 큰 파일과 사람마다 따로 받는 하루 몫. AI 도구 연결(MCP)은 열쇠가 없어도 모든 도구를 씁니다(글자 인식은 하루 30쪽). 열쇠 신청: `onmunseo.key [at] gmail.com`(제목에 「On 문서 열쇠 신청」)
 - **열쇠·초대 링크로:** 받은 초대 링크를 열거나 열쇠를 넣고 들어갑니다.
 - 순서를 따라 하고 싶으면 [시작하기](https://onmunseo.kr/start) 쪽을 봐 주세요. 「AI 채팅으로 쓰기」와 「자료 올리기」도 여기서 시작합니다.
 
@@ -258,7 +261,7 @@ AI 채팅이나 Claude Code 에 On 문서를 붙이면([AI 도구에 붙이기](
 
 AI 채팅이나 Claude Code 를 자주 쓰면 On 문서를 도구로 붙여, 대화 안에서 문서를 읽고 한글 파일까지 받습니다.
 
-- **채팅 AI(챗GPT·클로드):** 커넥터 설정에 주소 하나 `https://onmunseo.kr/mcp` 를 붙입니다. 열쇠가 있으면 연결할 때 뜨는 On 문서 로그인 창에 열쇠를 넣습니다. 열쇠 없이 붙이면 손님 도구 38개가 보입니다 — 문서 도구 22개(글 꺼내기·결재점검·개인정보 찾기와 가린 글·가린 한글 파일·한글 파일 만들기·공문서 쓰기·글 다듬기)와 법령 원문 도구(On 근거) 16개입니다.
+- **채팅 AI(챗GPT·클로드):** 클로드는 설정 → 커넥터 → 「커넥터 둘러보기」에서 `On 문서` 를 찾아 연결하면 됩니다(Claude 커넥터 목록 등재). 챗GPT 이거나 열쇠로 쓰려면 커넥터 설정에 주소 하나 `https://onmunseo.kr/mcp` 를 붙입니다. 열쇠가 있으면 연결할 때 뜨는 On 문서 로그인 창에 열쇠를 넣습니다. 열쇠 없이 붙여도 열쇠가 있을 때와 같은 도구 44개가 보입니다 — 문서 도구 28개(글 꺼내기·스캔 글자 인식·결재점검·개인정보 찾기와 가린 글·가린 한글 파일·한글 파일 만들기와 고치기·서식 채우기·쪽 그림·PDF 만들기·HWPX 로 바꾸기·도장·공문서 쓰기·글 다듬기)와 법령 원문 도구(On 근거) 16개입니다. 클로드 모바일 앱처럼 목록에 안 보이면 브라우저에서 <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=On%20%EB%AC%B8%EC%84%9C&connectorUrl=https%3A%2F%2Fonmunseo.kr%2Fmcp">클로드에 바로 추가</a>를 엽니다.
 - **Claude Code:** 한 줄이면 됩니다. 등록한 뒤 Claude Code 를 다시 켜면(`/exit` 뒤 `claude`, VS Code 는 새 대화) 도구가 보입니다. 열쇠가 있으면 `/mcp` 에서 `on-document` 를 골라 로그인하고, 없으면 그대로 손님 도구로 씁니다.
   ```bash
   claude mcp add --transport http -s user on-document https://onmunseo.kr/mcp
@@ -266,7 +269,7 @@ AI 채팅이나 Claude Code 를 자주 쓰면 On 문서를 도구로 붙여, 대
 - **Codex:** 설정 파일 `~/.codex/config.toml` 에 두 줄 `[mcp_servers.on-document]`·`url = "https://onmunseo.kr/mcp"` 를 더하면 로그인 창 없이 손님으로 씁니다(`codex mcp add --url` 은 곧바로 On 문서 로그인 창을 띄움). 열쇠가 있으면 두 줄을 넣은 뒤 로그인합니다: `codex mcp login on-document`
 - 한글 보고서·계획서·결과보고서·보도자료를 만드는 도구는 공문서 쓰기(`on_write_gov`)이고, `on_write` 는 꾸밈 없는 일반 한글 문서를 만듭니다.
 - 법령 조문을 쓰거나 점검할 때는 On 근거(`law_article`·`med_article`·`law_check_citations` 등)가 법제처 원문으로 확인합니다. `/mcp` 에 함께 들어 있고, 법령 도구만 따로 붙이는 주소는 `/mcp/law` 입니다.
-- 열쇠가 있으면 PDF 를 읽을 때 `precise: true` 로 정밀 읽기(그림 속 글·표까지 제자리에)를 고를 수 있습니다. 손님은 기본 읽기로 읽습니다.
+- PDF 를 읽을 때 `precise: true` 로 정밀 읽기(그림 속 글·표까지 제자리에)를 고를 수 있습니다(글자 인식 하루 몫에서 셈 — 열쇠 없이는 한 주소·연결마다 하루 30쪽). 만든 한글 파일이 한글에서 어떻게 보이는지는 `on_render_pages`(쪽 그림)로 확인합니다.
 - 주소는 `/mcp` 하나를 권장합니다. 도구마다 순서는 [INSTALL.md](INSTALL.md), 고급용 묶음 주소(`/mcp/text`·`/mcp/check`·`/mcp/mask`·`/mcp/hwpx`·`/mcp/gov`·`/mcp/tidy`·`/mcp/write`·`/mcp/law`)·도구 목록·한도·플러그인·Cursor·Claude 데스크톱 설정은 [MCP.md](MCP.md)에 있습니다.
 - 열쇠를 주소 뒤에 붙이지 마세요. 대화 기록과 접속 기록에 남습니다.
 

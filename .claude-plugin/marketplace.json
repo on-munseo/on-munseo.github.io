@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "on-munseo",
-  "description": "On 문서 — 한글(HWP·HWPX) 공문서 쓰기와 결재 전 점검을 위한 원격 MCP 연결 꾸러미",
+  "description": "On 문서 — 한글(HWP·HWPX) 문서 읽기·만들기·서식 그대로 고치기·채우기·비교·결재 전 점검·개인정보 가리기·쪽 그림 확인",
   "owner": {
     "name": "On 문서",
     "url": "https://github.com/on-munseo"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "on-munseo",
-      "description": "On 문서 원격 MCP 연결 — 한글·PDF·오피스 자료 읽기, 공문서 꼴 한글 파일 만들기, 결재 전 점검, 법령 원문 확인(On 근거)",
+      "description": "한글(HWP·HWPX)·PDF·오피스 문서 읽기·표 뽑기, 공문서 꼴 한글 파일 만들기, 기존 한글 문서를 서식 그대로 고치기, 서식·신청서 채우기, 두 판 비교(신구대조표), 결재 전 점검(예산 검산 포함), 개인정보 가리기, 법령 원문·인용 확인, 쪽 그림으로 실제 모양 확인 — 만든 파일은 다시 읽어 숫자를 견줍니다.",
       "author": { "name": "On 문서" },
       "category": "documents",
       "source": "./plugin",
