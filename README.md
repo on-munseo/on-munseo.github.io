@@ -2,16 +2,19 @@
   <img src="docs/img/banner.png" alt="On 문서 — 쓰기부터 결재 전 점검까지. 한글·PDF 문서를 한컴과 거의 같은 모양으로" width="100%">
 </p>
 
-# On 문서 — 쓰기부터 결재 전 점검까지
+# On 문서 — 한글(HWP·HWPX) MCP 서버 · 쓰기부터 결재 전 점검까지
 
 <p align="center"><a href="https://github.com/on-munseo/on-munseo.github.io/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/on-munseo/on-munseo.github.io?style=flat"></a> <a href="https://www.npmjs.com/package/on-munseo-local"><img alt="npm" src="https://img.shields.io/npm/v/on-munseo-local"></a></p>
 
 한글(HWP·HWPX)·PDF·오피스 문서를 브라우저에서 열어 보고 고치고, 원고나 AI 채팅의 글을 **정부 공문서 꼴 한글 보고서·계획서**(표지·목차·장 제목·표·그래프·체계도까지)로 만들어 주며, 결재 전에 공문서 형식·숫자·개인정보·보안 표시를 점검하는 웹 서비스입니다. 한글 프로그램이 깔려 있지 않은 PC·맥·휴대폰에서도 쓰고, 점검과 고치기는 AI 없이 됩니다. 공공 분야 현장에서 일하며 만든 문서 도구로, 2026-11-23 정식 공개했습니다. 로그인 없이 손님으로 바로 써 볼 수 있습니다.
 
-> On 문서 (On Document) is a browser-based tool to open, edit, and check Korean HWP/HWPX, PDF, and Office documents before approval, without the Hancom word processor. Checks run without AI.
-> Use it: web app https://onmunseo.kr/app/ · remote MCP https://onmunseo.kr/mcp · offline MCP npx -y on-munseo-local (documents never leave your computer).
+> On 문서 (On Munseo) — Korean HWP/HWPX MCP server and web editor: read, create, edit in place, fill, compare and check Korean HWP/HWPX, PDF and Office documents from Claude, ChatGPT, Cursor or the browser, without the Hancom word processor. Checks run without AI.
+> For internal documents: offline MCP server `npx -y on-munseo-local` — it does not use the network, so documents never leave your computer.
+> Also: remote MCP https://onmunseo.kr/mcp (no sign-in) · web app https://onmunseo.kr/app/
 > This repository holds the guide only; the service source is not public.
 > Listed in the Claude connector directory (community) as "On 문서" and in the Claude plugin directory as "On Munseo".
+
+<p align="center"><b>기관 내부 문서는 내 PC 판으로 — 문서가 이 컴퓨터 밖으로 나가지 않습니다.</b> <code>npx -y on-munseo-local</code> 하나로 Claude 데스크톱·Claude Code·Codex·Cursor 에 붙는 한글(HWP·HWPX) MCP 서버입니다. 프로그램이 인터넷을 쓰지 않고(설치 뒤 직접 확인 가능), 읽기·공문서 만들기·서식 채우기·결재 전 점검·개인정보 가리기·쪽 그림까지 이 컴퓨터 안에서 합니다. 도구가 돌려준 글을 AI 대화에 넣을지는 쓰는 AI 에 따릅니다 — 원문을 대화에 넣지 않으려면 가린 파일만 저장하는 도구를 씁니다. <a href="https://github.com/on-munseo/on-local">설치·확인하는 법</a></p>
 
 <p align="center"><b>Claude 커넥터 목록(커뮤니티)·Claude 플러그인 목록에 올라 있습니다.</b><br>클로드는 설정 → 커넥터 → 「커넥터 둘러보기」에서 <b>On 문서</b>를 찾아 「연결」 · Claude Code 는 플러그인 <b>On Munseo</b> · 목록에 안 보이면 <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=On%20%EB%AC%B8%EC%84%9C&connectorUrl=https%3A%2F%2Fonmunseo.kr%2Fmcp">클로드에 바로 추가</a></p>
 

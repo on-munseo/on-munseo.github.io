@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>On 문서 — 쓰기부터 결재 전 점검까지</title>
-<meta name="description" content="브라우저에서 한글(HWP·HWPX) 문서를 쓰고 고치고, 결재 전에 날짜·합계·공문 표기·개인정보를 점검하는 웹 한글 편집기입니다. 문서는 서버에 남기지 않습니다.">
+<title>On 문서 — 한글(HWP·HWPX) MCP 서버·웹 편집기 | 쓰기부터 결재 전 점검까지</title>
+<meta name="description" content="한글(HWP·HWPX) MCP 서버·웹 편집기 — Claude·ChatGPT·Cursor 에서 한글 문서를 읽고 만들고 고치고 결재 전에 점검합니다. 기관 내부 문서는 문서가 컴퓨터 밖으로 나가지 않는 내 PC 판(npx -y on-munseo-local). Korean HWP/HWPX MCP server.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="On 문서">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="On 문서 — 쓰기부터 결재 전 점검까지">
-<meta property="og:description" content="한글 프로그램이 없어도 브라우저에서 한글(HWPX) 파일을 만들고 고칩니다. 쓰는 길은 세 가지입니다.">
+<meta property="og:title" content="On 문서 — 한글(HWP·HWPX) MCP 서버·웹 편집기">
+<meta property="og:description" content="Claude·ChatGPT·Cursor 에 붙는 한글(HWP·HWPX) MCP 서버와 브라우저 한글 편집기. 기관 내부 문서는 내 PC 판으로 — 문서가 컴퓨터 밖으로 나가지 않습니다.">
 <meta property="og:url" content="https://on-munseo.github.io/">
 <meta property="og:image" content="https://on-munseo.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -107,13 +107,14 @@ ul.plain li b{color:var(--ink)}
 <main>
 <div class="hero"><div class="wrap">
   <img class="banner" src="img/banner.png?v=1203" alt="On 문서 — 쓰기부터 결재 전 점검까지. 한글·PDF 문서를 한컴과 거의 같은 모양으로" width="1280" height="640">
-  <span class="chip">무료</span><span class="chip">로그인 없이 손님으로</span><span class="chip">문서는 서버에 남기지 않음</span><span class="chip">한글 프로그램 없이</span><span class="chip">점검은 AI 없이</span><span class="chip">Claude 커넥터·플러그인 목록 등재</span>
+  <span class="chip">무료</span><span class="chip">로그인 없이 손님으로</span><span class="chip">문서는 서버에 남기지 않음</span><span class="chip">한글 프로그램 없이</span><span class="chip">점검은 AI 없이</span><span class="chip">Claude 커넥터·플러그인 목록 등재</span><span class="chip">한글 HWP·HWPX MCP 서버</span><span class="chip">내 PC 판 — 문서가 밖으로 안 나감</span>
   <h1>한글 문서를 웹에서 쓰고,<br><b>결재 전에 점검</b>합니다</h1>
   <p class="lead">한글(HWP·HWPX)·PDF·오피스 문서를 브라우저에서 열어 보고 고치고, 원고나 AI 채팅의 글을 <b>정부 공문서 꼴 한글 보고서·계획서</b>(표지·목차·장 제목·표·그래프·체계도까지)로 만들어 주며, 결재 전에 공문서 형식·숫자·개인정보·보안 표시를 점검하는 웹 서비스입니다. 한글 프로그램이 깔려 있지 않은 PC·맥·휴대폰에서도 쓰고, 점검과 고치기는 AI 없이 됩니다. 공공 분야 현장에서 일하며 만든 문서 도구입니다. 로그인 없이 손님으로 바로 써 볼 수 있습니다.</p>
   <div class="btns">
     <a class="btn main big" href="https://onmunseo.kr/app/">웹에서 바로 쓰기</a>
     <a class="btn big" href="#mcp">AI 도구에 붙이기(MCP·플러그인)</a>
   </div>
+  <p class="lead"><b>기관 내부 문서는 내 PC 판으로 — 문서가 이 컴퓨터 밖으로 나가지 않습니다.</b> <code>npx -y on-munseo-local</code> 하나로 Claude 데스크톱·Claude Code·Codex·Cursor 에 붙는 한글(HWP·HWPX) MCP 서버입니다. 프로그램이 인터넷을 쓰지 않고(설치 뒤 직접 확인 가능), 읽기·공문서 만들기·서식 채우기·결재 전 점검·개인정보 가리기·쪽 그림까지 이 컴퓨터 안에서 합니다. 도구가 돌려준 글을 AI 대화에 넣을지는 쓰는 AI 에 따릅니다 — 원문을 대화에 넣지 않으려면 가린 파일만 저장하는 도구를 씁니다. <a href="https://github.com/on-munseo/on-local">설치·확인하는 법</a></p>
   <p class="lead">Claude 커넥터 목록(커뮤니티)·Claude 플러그인 목록에 올라 있습니다 — 클로드는 설정 → 커넥터 → 「커넥터 둘러보기」에서 <b>On 문서</b>를 찾아 「연결」만 누르면 됩니다(<a href="https://claude.ai/directory/connectors/on-munseo">목록에서 보기</a> · 목록에 안 보이면 <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=On%20%EB%AC%B8%EC%84%9C&amp;connectorUrl=https%3A%2F%2Fonmunseo.kr%2Fmcp">클로드에 바로 추가</a>).</p>
   <div class="card" style="margin-top:18px;max-width:760px"><b>AI 에게 이렇게 말하세요:</b> 「https://github.com/on-munseo/on-munseo.github.io 의 On 문서를 설치해 줘」<p class="small" style="margin:6px 0 0">Claude Code 같은 AI 도구가 저장소의 <a href="https://github.com/on-munseo/on-munseo.github.io/blob/main/llms-install.md">설치 안내</a>를 읽고 알아서 붙입니다. 손으로 하려면 <a href="https://github.com/on-munseo/on-munseo.github.io/blob/main/INSTALL.md">INSTALL.md</a>.</p></div>
   <p class="small" style="margin:14px 0 0">하는 법 안내: <a href="guide/">보도자료 한글 파일 만들기 · 폰에서 hwp 열기 · 결재 전 점검 · 개인정보 가리기 · 서식 빈칸 채우기</a></p>
