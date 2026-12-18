@@ -25,7 +25,8 @@ def plan(k, o):
         if med:
             return [('가나라', 'med_article', {'law': law, 'jo': jo}),
                     ('다', 'med_annex', {'law': bl, **({'find': '과태료'} if fine else {})})]
-        return [('가나', 'law_article', {'law': law, 'jo': jo})]
+        return [('가나', 'law_article', {'law': law, 'jo': jo}),
+                ('다', 'law_article', {'law': bl})]   # 12-18 판(v0.99.41)부터: jo 없이 부르면 조문 목록 끝에 별표·서식 목록(그 전 판에는 이 일을 하는 기본 층 도구가 없어 부르지 않음)
 def run(k):
     t = adapters.Tool(k)
     with open(f'{B}/raw/L3_{k}.jsonl', 'w') as f:
