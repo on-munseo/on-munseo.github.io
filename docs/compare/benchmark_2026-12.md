@@ -17,8 +17,9 @@ AI에게 「한글(HWP·HWPX) 문서를 다루는 도구」를 물으면 여러 
 
 - 크게 오른 줄: P1 개요 문단을 제목으로 0.0 → 97.6, T3 표 모양 57.7 → 81.0(같은 채점 대본으로는 57.5 → 81.0), P3 자료 표 칸 위치 30.7 → 79.8(잘못 가린 것으로 보이는 문서 1건을 빼면 99.7), P8 워드 제목(참고) 0.0 → 88.3, T5 고치기 19/20 → 20/20, L1 조문 원문 59/60 → 60/60(12-16에는 손님 한도에 막히지 않음), 읽기 실패(참고) 2 / 6 → 0 / 4.
 - 첫 측정보다 나빠진 줄: 문서당 시간 HWPX 0.016 → 0.017초, HWP 0.012 → 0.015초(같은 날 잰 0.3.9도 같음), L4 법령 응답 시간 0.048 → 0.058초(다른 기계에서 잼).
-- 여전히 뒤진 줄: L3 위임·개정 공포일·별표 12/30(대 30/30 — 12-18 판은 30/30, 아래 줄), T3 표 모양 81.0(대 96.7), P3 칸 위치 79.8(대 99.9), P1 개요 문단 97.6(대 100.0), T1·T2 읽기 F1 97.7·97.8(대 99.7), 문서당 시간 0.017·0.015초(대 0.005·0.003초), 최대 메모리 936MB(대 114MB). 참고 줄에서는 P1 `#` 줄 가운데 원문 제목 60.8(대 100.0), P3 합친 칸 91.6(대 99.9), P4 각주 따로 냄 22.0(대 98.3), 읽기 실패 0 / 4(대 0 / 0)가 낮습니다.
+- 여전히 뒤진 줄: L3 위임·개정 공포일·별표 12/30(대 30/30 — 12-18 판은 30/30, 아래 줄), T3 표 모양 81.0(대 96.7), P3 칸 위치 79.8(대 99.9 — 12-18 판은 99.7, 아래 줄), P1 개요 문단 97.6(대 100.0), T1·T2 읽기 F1 97.7·97.8(대 99.7), 문서당 시간 0.017·0.015초(대 0.005·0.003초), 최대 메모리 936MB(대 114MB). 참고 줄에서는 P1 `#` 줄 가운데 원문 제목 60.8(대 100.0), P3 합친 칸 91.6(대 99.9), P4 각주 따로 냄 22.0(대 98.3), 읽기 실패 0 / 4(대 0 / 0)가 낮습니다.
 - 12-18 판(v0.99.41)은 L3만 2026-12-18 운영 서버에서 다시 쟀습니다. 위임 잇기 6 → 10, 최근 개정 공포일 0 → 10, 별표·서식 6 → 10으로 **30/30**(대 30/30)입니다. 조문 원문 도구가 하위 법령 원문의 「법 제N조」「영 제N조」로 위임 조문을 잇고, 머리 줄에 그 판의 공포일을 적고, 조문 목록 끝에 별표·서식 목록을 내도록 고친 뒤입니다. 대본(`run_l3.py`)에서 On 근거의 행정 법률 4개에 별표·서식 칸 호출(`law_article`을 jo 없이)을 더했습니다 — 그 전 판에는 이 일을 하는 기본 층 도구가 없어 부르지 않았습니다. 같은 날 앞 판(v0.99.39, 별표 목록 전)은 같은 대본의 앞 계획으로 26/30이었습니다. 결과를 보고 고친 뒤 잰 값이라 On 문서에 유리하고, 다른 도구는 다시 재지 않았습니다. 28개 판정은 12-16 판 그대로 둡니다.
+- 12-18 판(v0.99.44)에서 P3도 다시 쟀습니다. 통계표 줄을 주민등록번호로 잘못 보던 것(각주 3)을 고친 뒤, 같은 문서 147개·같은 채점 대본으로 자료 표 칸 위치 79.8 → **99.7**, 합친 칸 91.6 → 99.5입니다(대 99.9 · 99.9). 다른 줄은 다시 재지 않았습니다(각주 9).
 
 ### 누가, 어떤 기계로 쟀나
 
@@ -104,8 +105,8 @@ AI에게 「한글(HWP·HWPX) 문서를 다루는 도구」를 물으면 여러 
 | 파싱 세부 | P1 개요 문단을 # 제목으로(%) · 42개 | 0.3.9: 0.0<br>12-16 판: 97.6 | 90.5 | **100.0** | 78.6 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 기능 없음 |
 | 파싱 세부 | P1 # 제목 줄 가운데 원문 제목(%) — 참고 | 0.3.9: 25.3<br>12-16 판: 60.8 | 30.9 | **100.0** | 73.1 | — | — | — | — | — | — | 기능 없음 |
 | 파싱 세부 | P2 자동 글머리·번호 표지 맞음(%) · 768개 | 0.3.9: 99.3<br>12-16 판: 99.3 | **99.6** | 0.0 | 95.4 | 0.0 | 0.0 | 0.3 | 0.3 | 0.3 | 0.0 | 기능 없음 |
-| 파싱 세부 | P3 자료 표 칸 위치 맞음(%) · 807표 | 0.3.9: 30.7<br>12-16 판: 79.8³ | 29.5 | 98.4 | **99.9** | 58.3 | 58.3 | 표 구조 없음 | 58.9 | 표 구조 없음 | 표 구조 없음 | 기능 없음 |
-| 파싱 세부 | P3 자료 표 합친 칸 맞음(%) — 참고 | 0.3.9: 46.6<br>12-16 판: 91.6³ | 31.2 | 0.0 | **99.9** | 0.0 | 0.0 | 표 구조 없음 | 0.0 | 표 구조 없음 | 표 구조 없음 | 기능 없음 |
+| 파싱 세부 | P3 자료 표 칸 위치 맞음(%) · 807표 | 0.3.9: 30.7<br>12-16 판: 79.8³<br>12-18 판: 99.7⁹ | 29.5 | 98.4 | **99.9** | 58.3 | 58.3 | 표 구조 없음 | 58.9 | 표 구조 없음 | 표 구조 없음 | 기능 없음 |
+| 파싱 세부 | P3 자료 표 합친 칸 맞음(%) — 참고 | 0.3.9: 46.6<br>12-16 판: 91.6³<br>12-18 판: 99.5⁹ | 31.2 | 0.0 | **99.9** | 0.0 | 0.0 | 표 구조 없음 | 0.0 | 표 구조 없음 | 표 구조 없음 | 기능 없음 |
 | 파싱 세부 | P4 각주가 나오고 본문 문장을 안 끊음(%) · 59개 | 0.3.9: **98.3**<br>12-16 판: **98.3** | **98.3** | 84.7 | **98.3** | 5.1 | 5.1 | 5.1 | 49.1 | **98.3** | 50.9 | 기능 없음 |
 | 파싱 세부 | P4 각주를 따로 냄(%) — 참고 | 0.3.9: 22.0<br>12-16 판: 22.0 | 25.4 | 84.7 | **98.3** | 5.1 | 5.1 | 5.1 | 18.6 | **98.3** | 47.5 | 기능 없음 |
 | 파싱 세부 | P5 그림 자리 표시(문서 %) · 153개 | 0.3.9: 98.0<br>12-16 판: **100.0** | **100.0** | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 1.3 | 기능 없음 |
@@ -130,8 +131,12 @@ AI에게 「한글(HWP·HWPX) 문서를 다루는 도구」를 물으면 여러 
 
 1. T1·T2는 결과 맨 위의 안내 줄도 도구가 낸 글로 세어 97.7·97.8입니다. 안내 줄을 빼고 세면 99.3·99.4입니다(0.3.9는 97.7·98.9).
 2. T1~T3 채점 대본은 원래 것을 되살려 썼습니다. 0.3.9를 넣어 보니 T1·T2는 원래 값이 그대로 나왔지만, T3는 57.7이 아니라 57.5가 나왔습니다. 그래서 T3의 오른 폭은 57.5 → 81.0으로 봐야 합니다.
-3. P3 칸 위치 79.8·합친 칸 91.6은 통계 보도자료 1건(BK156743783h, 자료 표 807개 가운데 77개가 든 문서) 때문입니다. 이 문서를 주민등록번호가 있는 문서로 잘못 본 것으로 보이며(원문에 13자리로 이어진 번호가 없음), 그래서 문서 전체를 가린 글로 냈고, 가린 글의 표는 예전 모양입니다. 이 문서를 빼면 99.7·99.5입니다. 잘못 보는 것은 아직 고치지 않았습니다.
+3. P3 칸 위치 79.8·합친 칸 91.6은 통계 보도자료 1건(BK156743783h, 자료 표 807개 가운데 77개가 든 문서) 때문입니다. 이 문서를 주민등록번호가 있는 문서로 잘못 본 것으로 보이며(원문에 13자리로 이어진 번호가 없음), 그래서 문서 전체를 가린 글로 냈고, 가린 글의 표는 예전 모양입니다. 이 문서를 빼면 99.7·99.5입니다. 12-18 판(v0.99.44)에서 고쳤습니다(각주 9).
 4. 같은 날 번갈아 잰 0.3.9도 HWPX 0.017초·HWP 0.015초로 같았습니다. 첫 측정 날보다 기계가 바빴던 탓으로 봅니다. 다만 HWP 첫 차례는 12-16 판이 0.0005초 느렸습니다(둘째 차례는 같음). 문서별로는 두 차례 모두 5ms 넘게 느려진 문서가 HWPX 13개·HWP 16개, 빨라진 문서가 41개·20개입니다. 느려진 까닭은 개인정보·보안 표시를 놓치지 않으려고 한 번 더 읽는 일로 보이며, 나눠 재어 확인하지는 않았습니다.
+
+12-18 판 각주:
+
+9. 12-18 판(v0.99.44)은 P3만 다시 쟀습니다. 그 커밋으로 내 PC 판 꾸러미를 만들어 같은 문서 147개를 `on_read`로 읽고, 원래 채점 대본(`score_parse.py`)으로 셌습니다. 고치기 전 판(v0.99.42)도 같은 방법으로 재어 79.8·91.6이 그대로 나오는 것을 확인했습니다. 고친 것은 표가 글로 풀릴 때 한 자리 숫자가 띄어 이어진 통계표 줄의 앞 13자리를 주민등록번호로 보던 일입니다. 이제는 원문 짜임의 표에서 그 숫자들이 칸마다 다른 열 머리(8개 이상) 아래에 있고, 같은 열에 여러 자리 수가 있고, 표에 주민·생년 같은 낱말이 없을 때만 자료 칸으로 봅니다. 숫자마다 칸인 주민등록번호 서식은 그대로 가립니다. 한글 문서 494개를 고치기 전·뒤로 읽어 보니 판정이 바뀐 문서는 이 한 건이었습니다. 다른 도구의 값은 12-15 값 그대로입니다.
 
 - 「표 구조 없음」: 표 안의 글을 줄글로 내어 행·열을 알 수 없음. 「안 잼」: 재지 않음. 「기능 없음」: 그 형식이나 기능을 지원하지 않아 점수를 내지 않은 칸(주면 오류나 빈 결과가 나옴). 「못 읽음」: 그 형식을 줘 본 결과가 오류나 빈 결과인 칸. 점수가 있으면 괄호 앞에 과제별 표의 잰 값을 그대로 적었습니다.
 - 같은 도구라도 과제에 따라 부른 기능이 다릅니다. treesoop은 T1~T3에 `read_hwp`, P1~P6에 `convert_hwp_markdown`을, dayoooun·flamingo는 T1에 `get_document_text`, P1~P6에 `export_to_html`을, claw-hwp와 jkf87 hwpx-skill은 P1~P6에 마크다운 선택을 썼습니다.
@@ -760,16 +765,16 @@ We gave 11 tools for Korean HWP/HWPX documents the same files, tasks and scoring
 
 After seeing these results we made fixes to On Munseo and measured every row again with a "12-16 build": the local edition built from the v0.99.29 source (the same source as the onmunseo.kr server from 12-16). The npm package is still 0.3.9 and does not include these fixes; statute rows used the production server v0.99.29 as a guest. Judged by the same rules against the other tools' 12-15 values (they were not measured again), the 12-16 build is ahead in 4, behind in 9 and within one percentage point or tied in 15. This favours On Munseo, because it was fixed after seeing results on the same documents.
 
-- Large gains: outline paragraphs as headings 0.0 → 97.6%, table shape 57.7 → 81.0% (57.5 → 81.0% with the same rebuilt scoring script), data-table cell positions 30.7 → 79.8% (99.7% without one file that was apparently mistaken for one containing a resident registration number and output masked), Word heading styles (reference) 0.0 → 88.3%, sentence replacement 19/20 → 20/20, statute text 59/60 → 60/60 (no guest-limit block on 12-16), read failures (reference) 2/6 → 0/4.
+- Large gains: outline paragraphs as headings 0.0 → 97.6%, table shape 57.7 → 81.0% (57.5 → 81.0% with the same rebuilt scoring script), data-table cell positions 30.7 → 79.8% (99.7% without one file that was apparently mistaken for one containing a resident registration number and output masked — fixed in the 12-18 build, v0.99.44: 99.7%), Word heading styles (reference) 0.0 → 88.3%, sentence replacement 19/20 → 20/20, statute text 59/60 → 60/60 (no guest-limit block on 12-16), read failures (reference) 2/6 → 0/4.
 - Worse than the first measurement: median time per file 0.016 → 0.017 s (HWPX) and 0.012 → 0.015 s (HWP), where 0.3.9 measured the same day gave the same values; statute response time 0.048 → 0.058 s, measured on a different machine.
-- Still behind: deep statute lookups 12/30 (against 30/30; 30/30 in the 12-18 build, v0.99.41, where only this row was re-measured — the script now also calls our statute-list tool for annexes of the four administrative laws, which earlier builds could not answer), table shape 81.0% (96.7%), cell positions 79.8% (99.9%), outline headings 97.6% (100.0%), text extraction F1 97.7 and 97.8 (99.7), median time per file 0.017 s and 0.015 s (0.005 s and 0.003 s), peak memory 936 MB (114 MB). Among reference rows it is still lower in four: only 60.8% of the lines it outputs as `#` headings are real headings (100.0%), merged cells 91.6% (99.9%), footnotes output separately 22.0% (98.3%), read failures 0/4 (0/0).
+- Still behind: deep statute lookups 12/30 (against 30/30; 30/30 in the 12-18 build, v0.99.41, where only this row was re-measured — the script now also calls our statute-list tool for annexes of the four administrative laws, which earlier builds could not answer), table shape 81.0% (96.7%), cell positions 79.8% (99.9%; 99.7% in the 12-18 build, v0.99.44, where only this row was re-measured), outline headings 97.6% (100.0%), text extraction F1 97.7 and 97.8 (99.7), median time per file 0.017 s and 0.015 s (0.005 s and 0.003 s), peak memory 936 MB (114 MB). Among reference rows it is still lower in four: only 60.8% of the lines it outputs as `#` headings are real headings (100.0%), merged cells 91.6% (99.9%), footnotes output separately 22.0% (98.3%), read failures 0/4 (0/0).
 
 | Item | On Munseo 0.3.9 (statute rows: On's statute service, 12-15) | On Munseo 12-16 build (v0.99.29) | Best other tool (12-15) |
 |---|---|---|---|
 | HWPX text extraction, F1 (288 files) | 96.0 | 97.7 | 99.7 (hwpx-mcp-server by airmang, python-hwpx, imsebeom/hwpx-skills) |
 | HWP text extraction, F1 (190 files) | 97.3 | 97.8 | 99.7 (hwpx-mcp-server by airmang, python-hwpx) |
 | Table shape kept (2,365 tables) | 57.7% | 81.0% | 96.7% (hwpx-mcp-server by airmang) |
-| Data-table cell positions (807 tables) | 30.7% | 79.8% (99.7% without one file) | 99.9% (hwpx-mcp-server by airmang) |
+| Data-table cell positions (807 tables) | 30.7% | 79.8% (12-18 build v0.99.44: 99.7%) | 99.9% (hwpx-mcp-server by airmang) |
 | Outline paragraphs output as headings (42) | 0.0% | 97.6% | 100.0% (treesoop/hwp-mcp) |
 | Equations extracted (21) | 100.0% | 100.0% | 23.8% (kordoc, treesoop/hwp-mcp, hwpx-mcp-server by airmang) |
 | Excel text recall (20 files) | 90.0% | 90.0% | 73.2% (kordoc) |
