@@ -17,7 +17,8 @@ AI에게 「한글(HWP·HWPX) 문서를 다루는 도구」를 물으면 여러 
 
 - 크게 오른 줄: P1 개요 문단을 제목으로 0.0 → 97.6, T3 표 모양 57.7 → 81.0(같은 채점 대본으로는 57.5 → 81.0), P3 자료 표 칸 위치 30.7 → 79.8(잘못 가린 것으로 보이는 문서 1건을 빼면 99.7), P8 워드 제목(참고) 0.0 → 88.3, T5 고치기 19/20 → 20/20, L1 조문 원문 59/60 → 60/60(12-16에는 손님 한도에 막히지 않음), 읽기 실패(참고) 2 / 6 → 0 / 4.
 - 첫 측정보다 나빠진 줄: 문서당 시간 HWPX 0.016 → 0.017초, HWP 0.012 → 0.015초(같은 날 잰 0.3.9도 같음), L4 법령 응답 시간 0.048 → 0.058초(다른 기계에서 잼).
-- 여전히 뒤진 줄: L3 위임·개정 공포일·별표 12/30(대 30/30), T3 표 모양 81.0(대 96.7), P3 칸 위치 79.8(대 99.9), P1 개요 문단 97.6(대 100.0), T1·T2 읽기 F1 97.7·97.8(대 99.7), 문서당 시간 0.017·0.015초(대 0.005·0.003초), 최대 메모리 936MB(대 114MB). 참고 줄에서는 P1 `#` 줄 가운데 원문 제목 60.8(대 100.0), P3 합친 칸 91.6(대 99.9), P4 각주 따로 냄 22.0(대 98.3), 읽기 실패 0 / 4(대 0 / 0)가 낮습니다.
+- 여전히 뒤진 줄: L3 위임·개정 공포일·별표 12/30(대 30/30 — 12-18 판 26/30, 아래 줄), T3 표 모양 81.0(대 96.7), P3 칸 위치 79.8(대 99.9), P1 개요 문단 97.6(대 100.0), T1·T2 읽기 F1 97.7·97.8(대 99.7), 문서당 시간 0.017·0.015초(대 0.005·0.003초), 최대 메모리 936MB(대 114MB). 참고 줄에서는 P1 `#` 줄 가운데 원문 제목 60.8(대 100.0), P3 합친 칸 91.6(대 99.9), P4 각주 따로 냄 22.0(대 98.3), 읽기 실패 0 / 4(대 0 / 0)가 낮습니다.
+- 12-18 판(v0.99.39)은 L3만 2026-12-18 운영 서버에서 같은 대본(`run_l3.py`·`score_l3.py`)으로 다시 쟀습니다. 위임 잇기 6 → 10, 최근 개정 공포일 0 → 10, 별표·서식 6 → 6으로 **26/30**(대 30/30)입니다. 조문 원문 도구가 하위 법령 원문의 「법 제N조」「영 제N조」로 위임 조문을 잇고 머리 줄에 그 판의 공포일을 적도록 고친 뒤입니다. 행정 법률 4개의 별표·서식은 아직 되지 않아 L3는 여전히 뒤진 줄입니다. 이 값도 결과를 보고 고친 뒤 잰 것이라 On 문서에 유리하고, 다른 도구는 다시 재지 않았습니다. 28개 판정은 12-16 판 그대로 둡니다.
 
 ### 누가, 어떤 기계로 쟀나
 
@@ -155,16 +156,17 @@ AI에게 「한글(HWP·HWPX) 문서를 다루는 도구」를 물으면 여러 
 | L1 조문 원문 완전 일치 · 60개 | 12-15: 59/60<br>12-16 판: **60/60** | **60/60** | **60/60** | 49/60 |
 | L2 틀린 인용 잡음 · 20개(도구마다 가장 좋은 넣는 방식) | 12-15: **20/20**<br>12-16 판: **20/20**⁵ | 15/20 | **20/20** | 11/20 |
 | L2 맞는 인용 오탐 · 20개 — 참고 | 12-15: 0<br>12-16 판: 0⁵ | 0 | 0 | 0(인용만) · 20(문장째) |
-| L3 위임·개정 공포일·별표 · 30칸 | 12-15: 12/30<br>12-16 판: 12/30⁶ | **30/30** | **30/30** | 0/30 |
+| L3 위임·개정 공포일·별표 · 30칸 | 12-15: 12/30<br>12-16 판: 12/30⁶<br>12-18 판: 26/30⁸ | **30/30** | **30/30** | 0/30 |
 | L3 판례·해석례 관련 확인된 법률 · 10개 | 12-15: **2/10**<br>12-16 판: **2/10** | 0/10 | **2/10** | 0/10 |
 | L4 응답 가운데 시간(초, 한가할 때) | 12-15: **0.048**<br>12-16 판: **0.058**⁷ | 0.593 | 0.542 | 0.769 |
 | L4 막힘(손님 한도) 횟수 | 12-15: 1<br>12-16 판: **0** | **0** | **0** | **0** |
 
-On 근거 칸의 윗줄은 12-15 운영 서버, 아랫줄은 12-16 운영 서버(v0.99.29)입니다. 굵게는 위 표와 같은 방식으로 정했습니다.
+On 근거 칸의 윗줄은 12-15 운영 서버, 아랫줄은 12-16 운영 서버(v0.99.29)입니다. L3 위임·개정 공포일·별표 줄의 셋째 줄은 12-18 운영 서버(v0.99.39)입니다. 굵게는 위 표와 같은 방식으로 정했습니다.
 
 5. L2는 채점 대본 없이 첫 측정과 같은 규칙으로 답을 손으로 셌습니다(40문장을 한 번에 넣음).
 6. L3에서 약사법은 아직 옛 시행일(2026.11.12.)로 답합니다. 정답은 2026.11.27.입니다. 대본이 맞다고 본 공포일 1칸은 12-15와 같은 까닭으로 0으로 셌습니다.
 7. L4 0.058초는 첫 측정과 다른 기계(위 Apple M3 Pro, Wi-Fi)에서 쟀습니다. 시간을 나눠 다시 재 보니 흔들린 것은 연결 시간이었고, 요청을 보낸 뒤 서버 첫 응답까지는 한 번을 빼고 0.021~0.024초였습니다. 12-15에는 시간을 나눠 재지 않아 서버 몫만 바로 견줄 수는 없습니다.
+8. 12-18 판(v0.99.39)은 L3 30칸만 다시 쟀습니다(16번 호출, 같은 계획 — 의료 6개는 `med_article`·`med_annex`, 행정 4개는 `law_article`). 대본 판정 26칸을 손으로 고친 칸은 없고, 공포일 10칸은 조문 머리 줄의 「공포」 날짜가 정답 공포일과 같은지 눈으로도 확인했습니다. 약사법도 현행 시행일(2026.11.27.)로 답합니다. 남은 4칸은 행정 법률 시행규칙·시행령의 별표·서식 목록으로, 기본 층 자료에 별표를 담지 않아 되지 않습니다.
 
 ## On 문서가 앞선 곳 / 뒤진 곳 / 비슷한 곳
 
@@ -760,7 +762,7 @@ After seeing these results we made fixes to On Munseo and measured every row aga
 
 - Large gains: outline paragraphs as headings 0.0 → 97.6%, table shape 57.7 → 81.0% (57.5 → 81.0% with the same rebuilt scoring script), data-table cell positions 30.7 → 79.8% (99.7% without one file that was apparently mistaken for one containing a resident registration number and output masked), Word heading styles (reference) 0.0 → 88.3%, sentence replacement 19/20 → 20/20, statute text 59/60 → 60/60 (no guest-limit block on 12-16), read failures (reference) 2/6 → 0/4.
 - Worse than the first measurement: median time per file 0.016 → 0.017 s (HWPX) and 0.012 → 0.015 s (HWP), where 0.3.9 measured the same day gave the same values; statute response time 0.048 → 0.058 s, measured on a different machine.
-- Still behind: deep statute lookups 12/30 (against 30/30), table shape 81.0% (96.7%), cell positions 79.8% (99.9%), outline headings 97.6% (100.0%), text extraction F1 97.7 and 97.8 (99.7), median time per file 0.017 s and 0.015 s (0.005 s and 0.003 s), peak memory 936 MB (114 MB). Among reference rows it is still lower in four: only 60.8% of the lines it outputs as `#` headings are real headings (100.0%), merged cells 91.6% (99.9%), footnotes output separately 22.0% (98.3%), read failures 0/4 (0/0).
+- Still behind: deep statute lookups 12/30 (against 30/30; 26/30 in the 12-18 build, v0.99.39, where only this row was re-measured with the same scripts), table shape 81.0% (96.7%), cell positions 79.8% (99.9%), outline headings 97.6% (100.0%), text extraction F1 97.7 and 97.8 (99.7), median time per file 0.017 s and 0.015 s (0.005 s and 0.003 s), peak memory 936 MB (114 MB). Among reference rows it is still lower in four: only 60.8% of the lines it outputs as `#` headings are real headings (100.0%), merged cells 91.6% (99.9%), footnotes output separately 22.0% (98.3%), read failures 0/4 (0/0).
 
 | Item | On Munseo 0.3.9 (statute rows: On's statute service, 12-15) | On Munseo 12-16 build (v0.99.29) | Best other tool (12-15) |
 |---|---|---|---|
@@ -776,7 +778,7 @@ After seeing these results we made fixes to On Munseo and measured every row aga
 | Filling forms (10 forms) | 10/10 | 10/10 | 10/10 (kordoc, hwpx-mcp-server by airmang, claw-hwp) |
 | Median time per HWPX file | 0.016 s | 0.017 s (0.3.9 measured the same day: 0.017 s) | 0.005 s (treesoop/hwp-mcp) |
 | Statute text, exact match (60 articles) | 59/60 | 60/60 | 60/60 (Ministry of Government Legislation MCP, chrisryugj/korean-law-mcp) |
-| Statute delegation, latest promulgation date and annexes (10 laws, 30 checks) | 12/30 | 12/30 | 30/30 (Ministry of Government Legislation MCP, chrisryugj/korean-law-mcp) |
+| Statute delegation, latest promulgation date and annexes (10 laws, 30 checks) | 12/30 | 12/30 (12-18 build v0.99.39: 26/30) | 30/30 (Ministry of Government Legislation MCP, chrisryugj/korean-law-mcp) |
 
 - Possible bias: we chose the tasks, scoring rules and statute samples. Six of the ten L3 laws and 24 of the 40 L2 sentences concern medical and emergency law, which our statute service covers in depth. "Reference" rows are not counted in the judgement, and On Munseo is lower in five of them (four for the 12-16 build). The measurement scripts were written and run by an AI (Claude). The other tools' authors did not review these results.
 - Each tool ran with default settings through its main documented function. Some tools score higher with other options; those values are listed above.
